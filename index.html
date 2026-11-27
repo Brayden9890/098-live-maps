@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="098 LIVE MAPS — satellite map search and driving routes.">
+  <title>098 LIVE MAPS</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="098 Live Maps home">
+        <span class="brand-mark">098</span>
+        <span><strong>LIVE MAPS</strong><small>SATELLITE NAVIGATION</small></span>
+      </a>
+      <span class="live-indicator"><i></i> MAP ONLINE</span>
+    </header>
+
+    <section class="controls" aria-label="Map controls">
+      <form id="search-form" class="search-row">
+        <label class="sr-only" for="place-search">Search for a place</label>
+        <input id="place-search" type="search" placeholder="Search city, address or landmark…" autocomplete="off">
+        <button class="button button-primary" type="submit">SEARCH</button>
+      </form>
+
+      <form id="route-form" class="search-row">
+        <label class="sr-only" for="destination-search">Route destination</label>
+        <input id="destination-search" type="search" placeholder="Enter a driving destination…" autocomplete="off">
+        <button class="button" type="submit">ROUTE</button>
+      </form>
+
+      <div class="action-row">
+        <button id="locate-button" class="button button-primary" type="button">◎ MY LOCATION</button>
+        <button id="clear-button" class="button" type="button">CLEAR ROUTE</button>
+        <button id="reset-button" class="button" type="button">WORLD VIEW</button>
+      </div>
+    </section>
+
+    <section class="map-wrap" aria-label="Interactive satellite map">
+      <div id="map" role="application" aria-label="Interactive satellite map"></div>
+      <div class="map-corner">098 <span>LIVE MAPS</span></div>
+    </section>
+
+    <section class="status-panel" aria-live="polite">
+      <div class="status-heading"><span class="status-dot"></span> NAVIGATION STATUS</div>
+      <p id="status-message">Loading satellite map…</p>
+      <div id="route-summary" class="route-summary" hidden></div>
+      <ol id="turn-list" class="turn-list" hidden></ol>
+    </section>
+
+    <footer>
+      <p>Satellite imagery © Esri and its contributors. Search © OpenStreetMap contributors.
+      Routing provided by OSRM. Map data and route estimates require an internet connection.</p>
+      <p class="footer-brand">098 LIVE MAPS · VERSION 1.0</p>
+    </footer>
+  </main>
+</body>
+</html>
